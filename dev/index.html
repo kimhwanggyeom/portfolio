@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김황겸 | Portfolio</title>
+<meta name="description" content="케이블 시스템·접속재 개발 기능직 지원자 김황겸의 포트폴리오">
+<style>
+  :root { --k: #0b0b0b; --w: #ffffff; --g1: #f3f3f3; --g2: #d9d9d9; --g3: #8c8c8c; --g4: #3a3a3a; --max: 1080px; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    line-height: 1.6; letter-spacing: -0.01em; word-break: keep-all; color: var(--k); background: var(--w); }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* 블랙 · 화이트 섹션 */
+  .dark  { background: var(--k); color: var(--w); }
+  .light { background: var(--w); color: var(--k); }
+  section { padding: 72px 0; }
+  .label { font-size: 12px; font-weight: 800; letter-spacing: .24em; opacity: .55; }
+  h2 { font-size: 30px; line-height: 1.25; margin: 8px 0 28px; font-weight: 800; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: var(--w); border-bottom: 2px solid var(--k); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  nav .logo { font-weight: 900; letter-spacing: .06em; text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
+  nav ul a { display: block; padding: 6px 12px; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 6px; }
+  nav ul a:hover { background: var(--k); color: var(--w); }
+
+  /* hero */
+  .hero { padding: 76px 0 64px; }
+  .hero-top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
+  .role { display: inline-block; border: 1.5px solid var(--w); padding: 5px 12px; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+  .hero h1 { font-size: clamp(48px, 8vw, 88px); line-height: 1; margin: 18px 0 14px; font-weight: 900; letter-spacing: -0.03em; }
+  .hero .slogan { font-size: 20px; font-weight: 600; margin: 0; color: var(--g2); }
+  .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--g4); }
+  .facts li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--g4); font-size: 15px; }
+  .facts li span { color: var(--g3); }
+  .facts li b { font-weight: 700; text-align: right; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 48px; border: 1.5px solid var(--w); }
+  .stat { padding: 22px 20px; border-right: 1.5px solid var(--w); }
+  .stat:last-child { border-right: 0; }
+  .stat .n { font-size: 38px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
+  .stat .n small { font-size: 18px; font-weight: 800; margin-left: 2px; }
+  .stat .t { font-size: 14px; color: var(--g2); margin-top: 6px; }
+
+  /* 강점 */
+  .st-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .st-card { background: var(--w); border: 2px solid var(--k); padding: 24px 24px 20px; display: flex; flex-direction: column; }
+  .st-no { font-size: 40px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+  .st-card h3 { margin: 10px 0 10px; font-size: 21px; }
+  .st-card ul { list-style: none; margin: 0 0 16px; padding: 0; }
+  .st-card li { position: relative; padding: 3px 0 3px 16px; font-size: 15px; color: var(--g4); }
+  .st-card li::before { content: ""; position: absolute; left: 0; top: 12px; width: 7px; height: 7px; background: var(--k); }
+  .st-link { margin: auto 0 0; padding-top: 14px; border-top: 1.5px solid var(--k); font-size: 14.5px; font-weight: 600; }
+  .st-link span { display: inline-block; background: var(--k); color: var(--w); font-size: 11.5px; font-weight: 800; padding: 1px 7px; margin-right: 8px; vertical-align: 1px; }
+
+  /* 프로젝트 */
+  .proj { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .pcard { border: 2px solid var(--k); display: flex; flex-direction: column; }
+  .pcard .visual { background: var(--w); height: 220px; display: grid; place-items: center; border-bottom: 2px solid var(--k); overflow: hidden; }
+  .pcard .visual img { max-width: 86%; max-height: 190px; }
+  .pcard .visual.code { background: #161616; place-items: stretch; }
+  .pcard pre { margin: 0; padding: 20px 22px; font: 13px/1.65 Consolas, "D2Coding", monospace; color: #e8e8e8; overflow: hidden; }
+  .pcard pre .c { color: #8c8c8c; }
+  .pcard .body { padding: 20px 22px 22px; }
+  .pcard .meta { font-size: 12.5px; color: var(--g3); font-weight: 700; letter-spacing: .04em; }
+  .pcard h3 { margin: 4px 0 6px; font-size: 19px; }
+  .pcard p { margin: 0; font-size: 15px; color: var(--g4); }
+  .pcard.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; }
+  .pcard.wide .visual { height: auto; min-height: 300px; border-bottom: 0; border-right: 2px solid var(--k); }
+  .pcard .visual.photo { place-items: stretch; background: var(--g1); }
+  .pcard .visual.photo img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; display: block; }
+  .pcard.wide .body { display: flex; flex-direction: column; justify-content: center; padding: 26px 28px; }
+  .pcard.wide h3 { font-size: 22px; }
+  .pcard .role { list-style: none; margin: 14px 0 14px; padding: 0; border-top: 1.5px solid var(--k); }
+  .pcard .role li { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--g2); font-size: 14.5px; line-height: 1.5; color: var(--g4); }
+  .pcard .role b { flex: none; width: 70px; font-size: 13px; color: var(--k); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag { font-size: 12.5px; padding: 2px 9px; border: 1px solid currentColor; opacity: .8; }
+
+  /* 경력 타임라인 (막대) */
+  .gantt { border-top: 2px solid var(--k); }
+  .g-axis, .g-row { display: grid; grid-template-columns: 240px 1fr; align-items: center; }
+  .g-axis { height: 34px; border-bottom: 1px solid var(--g2); font-size: 12px; color: var(--g3); font-weight: 700; }
+  .g-axis .ticks { position: relative; height: 100%; }
+  .g-axis .ticks span { position: absolute; top: 9px; transform: translateX(-50%); }
+  .g-axis .ticks span:first-child { transform: none; }
+  .g-row { min-height: 66px; padding: 6px 0; border-bottom: 1px solid var(--g2); }
+  .g-row .who { font-weight: 800; font-size: 15px; line-height: 1.3; padding-right: 10px; }
+  .g-row .who small { display: block; font-weight: 500; font-size: 13px; color: var(--g3); }
+  .g-row .who small.task { color: var(--g2); }
+  .g-row .who small.task::before { content: "담당 "; color: var(--g3); }
+  .g-row .who em { display: inline-block; margin-top: 2px; font-style: normal; font-size: 12px; font-weight: 800; white-space: nowrap; border: 1.5px solid var(--k); padding: 0 6px; }
+  .track { position: relative; height: 54px;
+    background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(10% - 1px), var(--g1) calc(10% - 1px), var(--g1) 10%); }
+  .bar { position: absolute; top: 15px; height: 24px; background: var(--k); color: var(--w); font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; padding: 0 8px; white-space: nowrap; }
+  .bar.alt { background: var(--w); color: var(--k); border: 2px solid var(--k); }
+  .legend { display: flex; gap: 18px; margin-top: 14px; font-size: 13px; color: var(--g4); }
+  .legend i { display: inline-block; width: 14px; height: 14px; background: var(--k); vertical-align: -2px; margin-right: 6px; }
+  .legend i.alt { background: var(--w); border: 2px solid var(--k); }
+
+  .dark .gantt { border-top-color: var(--w); }
+  .dark .g-axis { border-bottom-color: var(--g4); }
+  .dark .g-row { border-bottom-color: #262626; }
+  .dark .g-row .who em { border-color: var(--w); }
+  .dark .track { background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(10% - 1px), #1d1d1d calc(10% - 1px), #1d1d1d 10%); }
+  .dark .bar { background: var(--w); }
+  .dark .bar.alt { background: transparent; border-color: var(--w); }
+  .dark .legend { color: var(--g2); }
+  .dark .legend i { background: var(--w); }
+  .dark .legend i.alt { background: transparent; border-color: var(--w); }
+
+  /* 전공 · 스킬 */
+  .proj.three { grid-template-columns: repeat(3, 1fr); }
+  .pcard.sk .visual { background: var(--k); color: var(--w); height: 150px; position: relative; }
+  .pcard.sk .visual svg { stroke: currentColor; }
+  .pcard.sk .visual .no { position: absolute; top: 12px; left: 16px; font-size: 13px; font-weight: 900; letter-spacing: .12em; color: var(--g3); }
+  .pcard.sk .meta b { color: var(--k); }
+  .tag.key { background: var(--k); color: var(--w); border-color: var(--k); opacity: 1; font-weight: 700; }
+  .sk-legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; font-size: 13.5px; color: var(--g4); }
+  .sk-legend .tag { opacity: 1; margin-right: 6px; }
+  .gray { background: var(--g1); }
+  .gray .plan { background: var(--w); }
+
+  /* 직무 공부 */
+  .study-top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: center; }
+  .cable { width: 100%; height: auto; display: block; }
+  .layers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+  .layers li { display: flex; gap: 10px; font-size: 13.5px; line-height: 1.45; color: var(--g2); }
+  .layers li b { display: block; color: var(--w); font-size: 15px; }
+  .layers .n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--w); color: var(--k); font-weight: 900; font-size: 12px; display: grid; place-items: center; margin-top: 1px; }
+  .flow { margin-top: 34px; border-top: 1px solid var(--g4); padding-top: 22px; }
+  .flow + .flow { margin-top: 26px; }
+  .flow h3 { margin: 0 0 14px; font-size: 19px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .flow h3 small { font-size: 13px; font-weight: 500; color: var(--g3); }
+  .mine-badge { font-size: 12px; background: var(--w); color: var(--k); padding: 2px 9px; font-weight: 800; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; counter-reset: st; }
+  .steps li { border: 1.5px solid var(--g4); padding: 12px 11px; font-size: 13px; line-height: 1.45; color: var(--g2); counter-increment: st; }
+  .steps li::before { content: counter(st, decimal-leading-zero); display: block; font-size: 11px; font-weight: 900; letter-spacing: .1em; color: var(--g3); margin-bottom: 4px; }
+  .steps li b { display: block; color: var(--w); font-size: 14.5px; margin-bottom: 4px; }
+  .flow.mine .steps li { border-color: var(--w); }
+  .flow:not(.mine) { opacity: .8; }
+  .study-note { margin: 22px 0 0; font-size: 13px; color: var(--g3); }
+
+  /* 목표 */
+  .plan { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--k); }
+  .step { padding: 24px; border-right: 2px solid var(--k); }
+  .step:last-child { border-right: 0; }
+  .step .when { display: inline-block; background: var(--k); color: var(--w); font-size: 12px; font-weight: 800; padding: 3px 10px; letter-spacing: .1em; }
+  .step h3 { margin: 12px 0 4px; font-size: 19px; }
+  .step p { margin: 0; color: var(--g4); font-size: 15px; }
+
+  /* contact */
+  .contact { text-align: center; padding: 80px 0 90px; }
+  .contact h2 { margin-bottom: 26px; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--w); }
+  .btn.solid { background: var(--w); color: var(--k); }
+  footer { text-align: center; font-size: 12.5px; color: var(--g3); padding: 0 0 36px; background: var(--k); }
+
+  @media (max-width: 880px) {
+    .hero-top { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1.5px solid var(--w); }
+    .proj { grid-template-columns: 1fr; }
+    .proj.three { grid-template-columns: 1fr 1fr; }
+    .pcard.wide { grid-template-columns: 1fr; }
+    .pcard.wide .visual { min-height: 0; height: 240px; border-right: 0; border-bottom: 2px solid var(--k); }
+    .pcard.wide .body { padding: 20px 22px 22px; }
+    .st-grid { grid-template-columns: 1fr; }
+    .study-top { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(4, 1fr); }
+    .plan { grid-template-columns: 1fr; }
+    .step { border-right: 0; border-bottom: 2px solid var(--k); }
+    .step:last-child { border-bottom: 0; }
+    nav ul { display: none; }
+    .g-axis, .g-row { grid-template-columns: 120px 1fr; }
+    .g-row .who { font-size: 13px; }
+    .g-row .who small { font-size: 11.5px; }
+    .g-axis .ticks span:nth-child(even) { display: none; }
+  }
+  @media (max-width: 520px) {
+    .proj.three { grid-template-columns: 1fr; }
+    .layers { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .g-axis .ticks span:first-child { display: none; }
+  }
+  @media print { nav { display: none; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">KIM HWANGGYEOM</a>
+    <ul>
+      <li><a href="#strengths">강점</a></li>
+      <li><a href="#projects">프로젝트</a></li>
+      <li><a href="#career">경력</a></li>
+      <li><a href="#skills">전공·스킬</a></li>
+      <li><a href="#study">직무 공부</a></li>
+      <li><a href="#plan">목표</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO : BLACK -->
+<header class="hero dark" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="role">케이블 시스템 · 접속재 개발 기능직 지원</span>
+        <h1>김황겸</h1>
+        <p class="slogan">정해진 기준대로, 끝까지 정확하게.</p>
+      </div>
+      <ul class="facts">
+        <li><span>전공</span><b>배재대학교 드론로봇공학과 졸업</b></li>
+        <li><span>거주</span><b>충남 당진</b></li>
+        <li><span>입사 가능</span><b>2027년 1월 11~15일</b></li>
+        <li><span>근무 조건</span><b>지방 · 해외 근무 가능</b></li>
+      </ul>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n"><small>약 </small>8<small>년</small></div><div class="t">외식·서비스 현장 근무</div></div>
+      <div class="stat"><div class="n">3<small>년+</small></div><div class="t">주방 메인 (현재 재직)</div></div>
+      <div class="stat"><div class="n">3<small>년</small> 7<small>개월</small></div><div class="t">한 직장 최장 근속</div></div>
+      <div class="stat"><div class="n">5<small>개</small></div><div class="t">전공 과제 · 프로젝트</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- 강점 : GRAY -->
+<section class="gray" id="strengths">
+  <div class="wrap">
+    <div class="label">01 · STRENGTHS</div>
+    <h2>저는 이런 사람입니다</h2>
+    <div class="st-grid"><div class="st-card"><div class="st-no">01</div><h3>꾸준함</h3><ul><li>설악 웨딩타운 3년 7개월 근속</li><li>서빙으로 시작해 매니저 역할까지</li></ul><p class="st-link"><span>직무 연결</span>국내외 현장에서도 맡은 작업을 끝까지 해냅니다.</p></div><div class="st-card"><div class="st-no">02</div><h3>기준을 지키는 손</h3><ul><li>주방 메인 3년+, 현재 재직 중</li><li>위생 · 안전 교육 수료</li><li>재고 · 발주 기록 주 2~3회</li></ul><p class="st-link"><span>직무 연결</span>표준 순서대로 케이블 · 접속재를 정확하게 조립합니다.</p></div><div class="st-card"><div class="st-no">03</div><h3>공학 기초</h3><ul><li>CAD 부품 도면 작도 · 재료역학</li><li>라이다 센서 측정 원리 조사 · 발표</li></ul><p class="st-link"><span>직무 연결</span>도면을 읽고 재료 특성을 이해하는 기초가 있습니다.</p></div></div>
+  </div>
+</section>
+
+<!-- 프로젝트 : WHITE -->
+<section class="light" id="projects">
+  <div class="wrap">
+    <div class="label">02 · PROJECTS</div>
+    <h2>전공 과제 · 프로젝트</h2>
+    <div class="proj">
+      <article class="pcard wide">
+        <div class="visual photo"><img src="img/capstone-car.jpg" alt="캡스톤디자인 II에서 팀이 만든 자율주행 RC카"></div>
+        <div class="body">
+          <div class="meta">캡스톤디자인 II · 2025-1학기 · 4인 팀 프로젝트</div>
+          <h3>자율주행 RC카 제작 (DonkeyCar)</h3>
+          <p>Jetson Nano 보드와 카메라를 단 소형 RC카가 실내 트랙을 사람 없이 달리도록 팀이 함께 만들었습니다.</p>
+          <ul class="role">
+            <li><b>맡은 역할</b><span>자료 조사</span></li>
+            <li><b>팀 결과</b><span>검은 선을 따라가는 주행(색 검출 + PID 제어), 주행 이미지 약 5,000장으로 딥러닝 모델 학습, 실내 트랙 20바퀴 반복 주행 완주</span></li>
+          </ul>
+          <div class="tags"><span class="tag">Jetson Nano</span><span class="tag">자율주행</span><span class="tag">팀 프로젝트</span></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="visual"><img src="img/cad-1.png" alt="CAD로 작도한 부품 형상 도면"></div>
+        <div class="body">
+          <div class="meta">CAD 실습</div>
+          <h3>부품 형상 2D 도면 작도</h3>
+          <p>원과 원호를 접선으로 이어 부품 외형을 그리고, 안쪽 슬롯까지 직접 작도했습니다.</p>
+          <div class="tags"><span class="tag">CAD</span><span class="tag">원호 · 접선</span><span class="tag">2D 도면</span></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="visual">
+          <svg width="300" height="180" viewBox="0 0 300 180" aria-label="라이다 센서 원리 그림">
+            <g fill="none" stroke="#0b0b0b" stroke-width="2">
+              <rect x="20" y="70" width="46" height="40" rx="6"/>
+              <rect x="236" y="38" width="40" height="104" rx="4"/>
+            </g>
+            <circle cx="66" cy="90" r="8" fill="#0b0b0b"/>
+            <g stroke="#0b0b0b" stroke-width="1.5" stroke-dasharray="5 5">
+              <line x1="74" y1="90" x2="236" y2="44"/><line x1="74" y1="90" x2="236" y2="67"/>
+              <line x1="74" y1="90" x2="236" y2="90"/><line x1="74" y1="90" x2="236" y2="113"/>
+              <line x1="74" y1="90" x2="236" y2="136"/>
+            </g>
+            <g font-family="Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#0b0b0b" text-anchor="middle">
+              <text x="43" y="128">LiDAR</text><text x="256" y="160">대상물</text><text x="155" y="26">레이저 송신 → 반사 → 거리 측정</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="meta">스마트센서공학 · 2024-2학기 중간발표</div>
+          <h3>라이다(LiDAR) 센서 조사 · 발표</h3>
+          <p>레이저 거리 측정 원리, 고정형과 회전형의 차이, 자율주행 · 정밀농업 활용과 전망을 정리해 발표했습니다.</p>
+          <div class="tags"><span class="tag">센서</span><span class="tag">레이저 측정</span><span class="tag">발표</span></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="visual code"><pre><span class="c"># 시작~끝 숫자 중 7의 배수 합 / 나머지 합</span>
+total = 0; total_ = 0
+num_1 = int(input('start number;'))
+num_2 = int(input('end number;'))
+for i in range(num_1, num_2 + 1):
+    if i % 7 == 0:
+        total += i
+    if i % 7 != 0:
+        total_ += i</pre></div>
+        <div class="body">
+          <div class="meta">Python 실습</div>
+          <h3>Python 기초 프로그래밍</h3>
+          <p>변수 · 조건문 · 반복문으로 거스름돈 계산, 배수 판별, 구간 합계 프로그램을 작성했습니다.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">조건문</span><span class="tag">반복문</span></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="visual">
+          <svg width="300" height="170" viewBox="0 0 300 170" aria-label="기업 조사 보고서 그림">
+            <g fill="#fff" stroke="#0b0b0b" stroke-width="2">
+              <rect x="40" y="22" width="104" height="132"/><rect x="156" y="22" width="104" height="132"/>
+            </g>
+            <g stroke="#0b0b0b" stroke-width="2">
+              <line x1="54" y1="58" x2="130" y2="58"/><line x1="54" y1="74" x2="118" y2="74"/><line x1="54" y1="90" x2="126" y2="90"/><line x1="54" y1="106" x2="110" y2="106"/>
+              <line x1="170" y1="58" x2="246" y2="58"/><line x1="170" y1="74" x2="234" y2="74"/><line x1="170" y1="90" x2="242" y2="90"/><line x1="170" y1="106" x2="226" y2="106"/>
+            </g>
+            <g font-family="Malgun Gothic, sans-serif" font-size="12" font-weight="800" fill="#0b0b0b" text-anchor="middle">
+              <text x="92" y="42">휴니드</text><text x="208" y="42">대아티아이</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="meta">산업 조사 과제</div>
+          <h3>기업 현황 조사 보고서 2건</h3>
+          <p>방산 · 통신장비 기업(휴니드)과 철도신호제어 기업(대아티아이)의 개요, 연혁, 주요 사업을 조사했습니다.</p>
+          <div class="tags"><span class="tag">산업 조사</span><span class="tag">방산 · 통신</span><span class="tag">철도신호</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 경력 : BLACK -->
+<section class="dark" id="career">
+  <div class="wrap">
+    <div class="label">03 · CAREER</div>
+    <h2>현장에서 일한 시간</h2>
+    <div class="gantt">
+      <div class="g-axis">
+        <div></div>
+        <div class="ticks">
+          <span style="left:0.0%">2018</span><span style="left:11.11%">2019</span><span style="left:22.22%">2020</span><span style="left:33.33%">2021</span><span style="left:44.44%">2022</span><span style="left:55.56%">2023</span><span style="left:66.67%">2024</span><span style="left:77.78%">2025</span><span style="left:88.89%">2026</span>
+        </div>
+      </div>
+      <div class="g-row">
+        <div class="who">설악 웨딩타운<small>서빙 → 매니저</small><small class="task">서빙 · 홀 운영</small><em>3년 7개월</em></div>
+        <div class="track"><div class="bar alt" style="left:1.85%;width:39.81%"></div></div>
+      </div>
+      <div class="g-row">
+        <div class="who">세븐일레븐 순성점<small>카운터</small><small class="task">계산 · 매장 관리</small><em>7개월</em></div>
+        <div class="track"><div class="bar alt" style="left:50.0%;width:6.48%"></div></div>
+      </div>
+      <div class="g-row">
+        <div class="who">대광족<small>홀서빙</small><small class="task">서빙 · 고객 응대</small><em>3개월</em></div>
+        <div class="track"><div class="bar alt" style="left:56.48%;width:2.78%"></div></div>
+      </div>
+      <div class="g-row">
+        <div class="who">화원 짚불구이<small>홀서빙 · 주방 메인</small><small class="task">홀서빙 · 조리</small><em>1년 8개월</em></div>
+        <div class="track"><div class="bar" style="left:59.26%;width:18.52%"></div></div>
+      </div>
+      <div class="g-row">
+        <div class="who">꾸석지 돌판 한우<small>주방 메인</small><small class="task">조리 · 식재료 관리</small><em>1년 4개월</em></div>
+        <div class="track"><div class="bar" style="left:77.78%;width:14.81%"></div></div>
+      </div>
+      <div class="g-row">
+        <div class="who">아리랑 호프<small>주방 메인</small><small class="task">조리 · 주방&nbsp;운영&nbsp;·&nbsp;발주</small><em>재직 중</em></div>
+        <div class="track"><div class="bar" style="left:93.52%;width:6.48%"></div></div>
+      </div>
+    </div>
+    <div class="legend"><span><i></i>주방 메인</span><span><i class="alt"></i>홀 · 매장</span></div>
+  </div>
+</section>
+
+<!-- 전공 · 스킬 : WHITE -->
+<section class="light" id="skills">
+  <div class="wrap">
+    <div class="label">04 · MAJOR &amp; SKILLS</div>
+    <h2>전공 · 스킬</h2>
+    <div class="proj three">
+      <article class="pcard sk">
+        <div class="visual"><span class="no">01</span><svg width="170" height="110" viewBox="0 0 170 110" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="18" width="130" height="74"/><circle cx="58" cy="55" r="20"/><path d="M78 55h52"/><path d="M58 28v-6M58 88v-6"/><path d="M20 100h130"/><path d="M20 96v8M150 96v8"/><path d="M28 100l-6 0M142 100h6"/></svg></div>
+        <div class="body">
+          <div class="meta">4개 항목 · <b>직무 연관 3</b></div>
+          <h3>설계 · 제작</h3>
+          <p>도면 작도와 설계 · 제작 과정을 배웠습니다.</p>
+          <div class="tags"><span class="tag key">드론설계및제작</span><span class="tag key">CAD</span><span class="tag key">캡스톤디자인 1·2</span><span class="tag">기초시스템공학</span></div>
+        </div>
+      </article>
+      <article class="pcard sk">
+        <div class="visual"><span class="no">02</span><svg width="170" height="110" viewBox="0 0 170 110" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 30h70M50 80h70M85 30v50"/><path d="M45 30h80M45 80h80"/><path d="M85 6v14M79 14l6 6 6-6"/><path d="M85 104V90M79 96l6-6 6 6"/><path d="M20 55h18M30 49l8 6-8 6"/><path d="M150 55h-18M140 49l-8 6 8 6"/></svg></div>
+        <div class="body">
+          <div class="meta">3개 항목 · <b>직무 연관 1</b></div>
+          <h3>역학 · 재료</h3>
+          <p>재료의 성질과 힘이 작용하는 원리를 배웠습니다.</p>
+          <div class="tags"><span class="tag key">재료역학</span><span class="tag">유체역학</span><span class="tag">드론비행역학</span></div>
+        </div>
+      </article>
+      <article class="pcard sk">
+        <div class="visual"><span class="no">03</span><svg width="170" height="110" viewBox="0 0 170 110" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="35" width="40" height="40"/><path d="M48 35v-8M60 35v-8M72 35v-8M48 75v8M60 75v8M72 75v8M40 47h-8M40 63h-8"/><path d="M98 42a18 18 0 0 1 0 26"/><path d="M110 32a32 32 0 0 1 0 46"/><path d="M122 22a46 46 0 0 1 0 66"/></svg></div>
+        <div class="body">
+          <div class="meta">5개 항목 · <b>직무 연관 1</b></div>
+          <h3>센서 · 제어 · 로봇</h3>
+          <p>센서 측정 원리와 임베디드 · 로봇 제어를 배웠습니다.</p>
+          <div class="tags"><span class="tag key">스마트센서공학</span><span class="tag">임베디드시스템</span><span class="tag">로봇공학 1·2</span><span class="tag">자율주행시스템</span><span class="tag">로봇비젼시스템</span></div>
+        </div>
+      </article>
+      <article class="pcard sk">
+        <div class="visual"><span class="no">04</span><svg width="170" height="110" viewBox="0 0 170 110" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="73" y="43" width="24" height="24" rx="4"/><path d="M73 43L50 22M97 43l23-21M73 67L50 88M97 67l23 21"/><circle cx="46" cy="18" r="13"/><circle cx="124" cy="18" r="13"/><circle cx="46" cy="92" r="13"/><circle cx="124" cy="92" r="13"/></svg></div>
+        <div class="body">
+          <div class="meta">4개 항목</div>
+          <h3>드론</h3>
+          <p>드론 조종부터 프로그래밍 · 경로 계획까지 배웠습니다.</p>
+          <div class="tags"><span class="tag">드론조종 기초·심화</span><span class="tag">드론프로그래밍</span><span class="tag">드론경로계획</span><span class="tag">드론오픈소스시스템</span></div>
+        </div>
+      </article>
+      <article class="pcard sk">
+        <div class="visual"><span class="no">05</span><svg width="170" height="110" viewBox="0 0 170 110" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="12" width="120" height="86"/><path d="M25 28h120"/><circle cx="35" cy="20" r="1.5"/><circle cx="43" cy="20" r="1.5"/><path d="M68 50l-14 13 14 13M102 50l14 13-14 13M92 44l-14 38"/></svg></div>
+        <div class="body">
+          <div class="meta">5개 항목</div>
+          <h3>소프트웨어 · AI</h3>
+          <p>프로그래밍 기초와 리눅스 · MATLAB을 다뤘습니다.</p>
+          <div class="tags"><span class="tag">C프로그래밍</span><span class="tag">Python</span><span class="tag">리눅스</span><span class="tag">MATLAB</span><span class="tag">파이썬기계학습</span></div>
+        </div>
+      </article>
+      <article class="pcard sk">
+        <div class="visual"><span class="no">06</span><svg width="170" height="110" viewBox="0 0 170 110" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="14" width="96" height="70"/><path d="M36 34h56M36 48h44M36 62h50"/><circle cx="128" cy="70" r="18"/><path d="M120 86l-5 18 13-7 13 7-5-18"/></svg></div>
+        <div class="body">
+          <div class="meta">6개 항목 · <b>직무 연관 2</b></div>
+          <h3>자격 · 도구</h3>
+          <p>보유 자격 · 교육 수료와 직접 다룰 수 있는 도구입니다.</p>
+          <div class="tags"><span class="tag">바리스타 2급</span><span class="tag key">위생·안전 교육 수료</span><span class="tag key">컴퓨터 조립</span><span class="tag">드론 조종</span><span class="tag">MS Office</span><span class="tag">ChatGPT · Gemini</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="sk-legend"><span><span class="tag key">검정 태그</span>케이블 · 접속재 직무와 가까운 과목 · 경험</span></div>
+  </div>
+</section>
+
+<!-- 직무 공부 : BLACK -->
+<section class="dark" id="study">
+  <div class="wrap">
+    <div class="label">05 · STUDY</div>
+    <h2>직무 공부 · 케이블 구조와 생산 · 접속 공정</h2>
+    <div class="study-top">
+      <svg class="cable" viewBox="0 0 640 224" role="img" aria-label="해저 케이블 단계 절개도: 도체, 반도전층, 절연층, 금속 시스, PE 시스, 강선 외장, 외부 서빙"><defs><pattern id="strand" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="8" height="8" fill="#c9c9c9"/><line x1="0" y1="0" x2="0" y2="8" stroke="#7a7a7a" stroke-width="3"/></pattern><pattern id="armour" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="7" height="7" fill="#111"/><line x1="0" y1="0" x2="0" y2="7" stroke="#fff" stroke-width="2.2"/></pattern></defs><rect x="18" y="92" width="604" height="40" fill="url(#strand)" stroke="#fff" stroke-width="1.5"/><rect x="74" y="87" width="548" height="50" fill="#3a3a3a" stroke="#fff" stroke-width="1.5"/><rect x="120" y="62" width="502" height="100" fill="#ededed" stroke="#fff" stroke-width="1.5"/><rect x="214" y="57" width="408" height="110" fill="#3a3a3a" stroke="#fff" stroke-width="1.5"/><rect x="262" y="51" width="360" height="122" fill="#9a9a9a" stroke="#fff" stroke-width="1.5"/><rect x="314" y="45" width="308" height="134" fill="#1c1c1c" stroke="#fff" stroke-width="1.5"/><rect x="370" y="32" width="252" height="160" fill="url(#armour)" stroke="#fff" stroke-width="1.5"/><rect x="452" y="24" width="170" height="176" fill="#555" stroke="#fff" stroke-width="1.5"/><circle cx="46" cy="79" r="10" fill="#fff"/><text x="46" y="83" text-anchor="middle" font-size="12" font-weight="900" fill="#0b0b0b" font-family="Malgun Gothic, sans-serif">1</text><circle cx="97" cy="74" r="10" fill="#fff"/><text x="97" y="78" text-anchor="middle" font-size="12" font-weight="900" fill="#0b0b0b" font-family="Malgun Gothic, sans-serif">2</text><circle cx="167" cy="49" r="10" fill="#fff"/><text x="167" y="53" text-anchor="middle" font-size="12" font-weight="900" fill="#0b0b0b" font-family="Malgun Gothic, sans-serif">3</text><circle cx="238" cy="44" r="10" fill="#fff"/><text x="238" y="48" text-anchor="middle" font-size="12" font-weight="900" fill="#0b0b0b" font-family="Malgun Gothic, sans-serif">4</text><circle cx="288" cy="38" r="10" fill="#fff"/><text x="288" y="42" text-anchor="middle" font-size="12" font-weight="900" fill="#0b0b0b" font-family="Malgun Gothic, sans-serif">5</text><circle cx="342" cy="32" r="10" fill="#fff"/><text x="342" y="36" text-anchor="middle" font-size="12" font-weight="900" fill="#0b0b0b" font-family="Malgun Gothic, sans-serif">6</text><circle cx="411" cy="19" r="10" fill="#fff"/><text x="411" y="23" text-anchor="middle" font-size="12" font-weight="900" fill="#0b0b0b" font-family="Malgun Gothic, sans-serif">7</text><circle cx="537" cy="11" r="10" fill="#fff"/><text x="537" y="15" text-anchor="middle" font-size="12" font-weight="900" fill="#0b0b0b" font-family="Malgun Gothic, sans-serif">8</text></svg>
+      <ol class="layers"><li><span class="n">1</span><span><b>도체</b>구리 소선을 꼬아 만든 전류 통로</span></li><li><span class="n">2</span><span><b>내부 반도전층</b>도체 표면의 전계를 고르게 함</span></li><li><span class="n">3</span><span><b>절연층</b>XLPE 등으로 고전압을 막는 핵심 층</span></li><li><span class="n">4</span><span><b>외부 반도전층</b>절연층 바깥의 전계를 고르게 함</span></li><li><span class="n">5</span><span><b>금속 시스</b>납 등으로 물 침투를 막고 차폐</span></li><li><span class="n">6</span><span><b>PE 시스</b>금속 시스의 부식을 막는 보호층</span></li><li><span class="n">7</span><span><b>강선 외장</b>강선을 감아 포설 장력 · 충격에 대비</span></li><li><span class="n">8</span><span><b>외부 서빙</b>외장을 감싸는 가장 바깥 층</span></li></ol>
+    </div>
+    <div class="flow mine"><h3>접속 공정 <small>케이블 접속 · 일반적인 순서</small><span class="mine-badge">지원 직무</span></h3><ol class="steps"><li><b>단말 처리</b>외장 · 시스를 정해진 길이로 제거</li><li><b>절연체 절삭</b>절연층을 규격대로 깎고 다듬기</li><li><b>도체 접속</b>압착 또는 용접으로 도체 연결</li><li><b>절연 복원</b>접속재 장착 또는 절연 성형</li><li><b>차폐 · 방수 복원</b>금속 시스 · 방수층 복구</li><li><b>외장 복원</b>강선 외장 · 보호층 복구</li><li><b>시험</b>내전압 · 부분방전 시험 등</li></ol></div><div class="flow"><h3>생산 공정 <small>해저 케이블 · 일반적인 순서</small></h3><ol class="steps"><li><b>연선</b>구리 소선을 꼬아 도체 제작</li><li><b>3중 압출 · 가교</b>반도전층 · 절연층을 한 번에 입히고 굳힘</li><li><b>탈가스</b>가교 후 남은 가스를 열로 빼냄</li><li><b>금속 시스</b>납 등을 입혀 물 침투 차단</li><li><b>PE 시스</b>금속 시스 위에 보호층 압출</li><li><b>강선 외장</b>강선을 감아 기계적 강도 확보</li><li><b>출하 시험</b>내전압 · 부분방전 시험 등</li></ol></div>
+    <p class="study-note">지원을 준비하며 공개 자료로 공부해 정리한 일반적인 내용입니다. 실제 공정 · 명칭 · 순서는 회사와 제품마다 다를 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- 목표 : GRAY -->
+<section class="gray" id="plan">
+  <div class="wrap">
+    <div class="label">06 · PLAN</div>
+    <h2>입사 후 목표</h2>
+    <div class="plan">
+      <div class="step"><span class="when">단기</span><h3>표준 작업 익히기</h3><p>OJT로 케이블 · 접속재 구조와 조립 순서 습득</p></div>
+      <div class="step"><span class="when">중기</span><h3>자격 취득 · 현장 투입</h3><p>지게차 · 천장크레인 자격 취득, 현장 접속 작업 투입</p></div>
+      <div class="step"><span class="when">장기</span><h3>HVDC 접속 전문 기능인</h3><p>국내외 현장 경험을 쌓아 믿고 맡기는 기능인으로 성장</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 연락처 : BLACK -->
+<section class="dark contact" id="contact">
+  <div class="wrap">
+    <div class="label">CONTACT</div>
+    <h2>함께 일할 기회를 기다립니다</h2>
+    <div class="btns">
+      <a class="btn solid" href="mailto:kimwk7533@naver.com">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>
+        kimwk7533@naver.com</a>
+      <a class="btn" href="https://github.com/kimhwanggyeom">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+        github.com/kimhwanggyeom</a>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Kim Hwanggyeom</footer>
+
+</body>
+</html>
